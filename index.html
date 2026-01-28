@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative To Do</title>
+
+    <style>
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 60px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .top {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+      }
+
+      input.jaz {
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: none;
+        outline: none;
+        width: 220px;
+        font-size: 15px;
+      }
+
+      .btn {
+        background-color: #c2fbd7;
+        border-radius: 100px;
+        box-shadow:
+          rgba(44, 187, 99, 0.2) 0 -25px 18px -14px inset,
+          rgba(44, 187, 99, 0.15) 0 1px 2px,
+          rgba(44, 187, 99, 0.15) 0 2px 4px,
+          rgba(44, 187, 99, 0.15) 0 4px 8px,
+          rgba(44, 187, 99, 0.15) 0 8px 16px,
+          rgba(44, 187, 99, 0.15) 0 16px 32px;
+        color: green;
+        cursor: pointer;
+        padding: 7px 20px;
+        border: 0;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.25s;
+      }
+
+      .btn:hover {
+        transform: scale(1.05);
+      }
+
+      .conta {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .todo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: white;
+        width: 320px;
+        padding: 15px;
+        border-radius: 14px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        transition: 0.2s;
+      }
+
+      .todo:hover {
+        transform: translateY(-3px);
+      }
+
+      .todo span {
+        flex: 1;
+        font-size: 16px;
+      }
+
+      .syzu {
+        text-decoration: line-through;
+        opacity: 0.5;
+      }
+
+      .delete {
+        background: #ff6b6b;
+        border: none;
+        color: white;
+        border-radius: 8px;
+        padding: 5px 8px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1 style="color: #dfffea;">To Do List</h1>
+    <div class="top">
+      <input type="text" class="jaz" placeholder="Create your goal..." />
+      <button class="btn">Add</button>
+    </div>
+
+    <div class="conta" style="background-color: #fbc2eb;"></div>
+
+    <script>
+      const input = document.querySelector(".jaz");
+      const btn = document.querySelector(".btn");
+      const cont = document.querySelector(".conta");
+
+      btn.addEventListener("click", function () {
+        if (input.value.trim() === "") return;
+
+        const todo = document.createElement("div");
+        todo.classList.add("todo");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+
+        const span = document.createElement("span");
+        span.textContent = input.value;
+
+        const del = document.createElement("button");
+        del.textContent = "✖";
+        del.classList.add("delete");
+
+        checkbox.addEventListener("change", function () {
+          span.classList.toggle("syzu");
+        });
+
+        del.addEventListener("click", function () {
+          todo.remove();
+        });
+
+        todo.appendChild(checkbox);
+        todo.appendChild(span);
+        todo.appendChild(del);
+
+        cont.appendChild(todo);
+        input.value = "";
+      });
+    </script>
+  </body>
+</html>
